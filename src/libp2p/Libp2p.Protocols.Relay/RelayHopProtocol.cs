@@ -141,7 +141,10 @@ public class RelayHopProtocol : ISessionProtocol<HopMessage, HopMessage>
 
             _logger?.LogDebug("Hop: CONNECT to {Target} - OK", targetPeerId);
             await SendHopStatusAsync(channel, Status.Ok, request.Limit).ConfigureAwait(false);
-            // TODO: Bridge hop channel and stop stream for full relayed connection (requires access to stop channel from DialAsync)
+
+            // Bridge hop and stop channels so the initiator and target can exchange data.
+            // This keeps the protocol task alive, preventing the framework from closing the streams.
+            await _stopProtocol.AwaitAndBridgeAsync(entry.SessionContext, initiatorPeerId).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
