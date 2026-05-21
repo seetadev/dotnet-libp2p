@@ -18,7 +18,7 @@ public class RelayStopProtocol : ISessionProtocol<StopMessage, StopMessage>
 {
     private static readonly MessageParser<StopMessage> Parser = StopMessage.Parser;
     private readonly ILogger<RelayStopProtocol>? _logger;
-    private readonly ConcurrentDictionary<(string SessionId, PeerId Initiator), IChannel> _pendingBridges = new();
+    private readonly ConcurrentDictionary<(string SessionId, PeerId Initiator), BridgeState> _pendingBridges = new();
 
     public RelayStopProtocol(ILoggerFactory? loggerFactory = null)
     {
@@ -27,6 +27,10 @@ public class RelayStopProtocol : ISessionProtocol<StopMessage, StopMessage>
 
     public string Id => "/libp2p/circuit/relay/0.2.0/stop";
 
+    /// <summary>
+    /// Called on the target peer when the relay dials the Stop protocol.
+    /// After the CONNECT handshake, the channel is kept alive as a relayed data stream.
+    /// </summary>
     public async Task ListenAsync(IChannel channel, ISessionContext context)
     {
         StopMessage request = await channel.ReadPrefixedProtobufAsync(Parser).ConfigureAwait(false);
@@ -40,8 +44,25 @@ public class RelayStopProtocol : ISessionProtocol<StopMessage, StopMessage>
         _logger?.LogDebug("Stop Listen: CONNECT from initiator {PeerId}", request.Peer?.Id != null ? Convert.ToHexString(request.Peer.Id.ToByteArray()) : "?");
         await SendStatusAsync(channel, Status.Ok).ConfigureAwait(false);
         _logger?.LogDebug("Stop Listen: STATUS OK sent, stream is now relayed connection");
+
+        // Keep channel alive for relayed data — reads until the remote side closes.
+        try
+        {
+            await foreach (ReadOnlySequence<byte> _ in channel.ReadAllAsync().ConfigureAwait(false))
+            {
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogDebug(ex, "Stop Listen: relayed connection read terminated");
+        }
+
+        _logger?.LogDebug("Stop Listen: relayed connection closed");
     }
 
+    /// <summary>
+    /// Called on the relay when dialing the Stop protocol to the target.
+    /// </summary>
     public async Task<StopMessage> DialAsync(IChannel channel, ISessionContext context, StopMessage request)
     {
         if (request.Type != StopMessage.Types.Type.Connect)
@@ -59,10 +80,11 @@ public class RelayStopProtocol : ISessionProtocol<StopMessage, StopMessage>
             PeerId initiatorPeerId = new(request.Peer.Id.ToByteArray());
             var key = (context.Id, initiatorPeerId);
 
-            if (_pendingBridges.TryRemove(key, out IChannel? hopChannel))
+            if (_pendingBridges.TryGetValue(key, out BridgeState? bridgeState))
             {
-                _logger?.LogDebug("Stop Dial: starting relay bridge between initiator {Initiator} and session {SessionId}", initiatorPeerId, context.Id);
-                _ = BridgeAsync(hopChannel, channel);
+                _logger?.LogDebug("Stop Dial: storing stop channel for relay bridge (initiator {Initiator}, session {SessionId})", initiatorPeerId, context.Id);
+                bridgeState.StopChannel = channel;
+                bridgeState.StopChannelReady.TrySetResult();
             }
             else
             {
@@ -86,26 +108,43 @@ public class RelayStopProtocol : ISessionProtocol<StopMessage, StopMessage>
     internal void RegisterPendingBridge(ISessionContext sessionContext, PeerId initiatorPeerId, IChannel hopChannel)
     {
         var key = (sessionContext.Id, initiatorPeerId);
-        _pendingBridges[key] = hopChannel;
+        _pendingBridges[key] = new BridgeState(hopChannel);
     }
 
-    private Task BridgeAsync(IChannel hopChannel, IChannel stopChannel)
+    /// <summary>
+    /// Awaits the stop channel to be available and then bridges the hop and stop channels,
+    /// keeping the protocol task alive so the framework does not close the underlying streams.
+    /// </summary>
+    internal async Task AwaitAndBridgeAsync(ISessionContext sessionContext, PeerId initiatorPeerId)
+    {
+        var key = (sessionContext.Id, initiatorPeerId);
+        if (!_pendingBridges.TryRemove(key, out BridgeState? bridgeState))
+        {
+            _logger?.LogDebug("Relay bridge: no state found for {Initiator} / {SessionId}", initiatorPeerId, sessionContext.Id);
+            return;
+        }
+
+        await bridgeState.StopChannelReady.Task.ConfigureAwait(false);
+        _logger?.LogDebug("Relay bridge: starting bidirectional relay between initiator {Initiator} and session {SessionId}", initiatorPeerId, sessionContext.Id);
+
+        await BridgeAsync(bridgeState.HopChannel, bridgeState.StopChannel).ConfigureAwait(false);
+    }
+
+    private static Task BridgeAsync(IChannel hopChannel, IChannel stopChannel)
     {
         return Task.Run(async () =>
         {
-            Task pumpHopToStop = PumpAsync(hopChannel, stopChannel, "hop->stop");
-            Task pumpStopToHop = PumpAsync(stopChannel, hopChannel, "stop->hop");
+            Task pumpHopToStop = PumpAsync(hopChannel, stopChannel);
+            Task pumpStopToHop = PumpAsync(stopChannel, hopChannel);
 
             await Task.WhenAny(pumpHopToStop, pumpStopToHop).ConfigureAwait(false);
 
             await hopChannel.CloseAsync().ConfigureAwait(false);
             await stopChannel.CloseAsync().ConfigureAwait(false);
-
-            _logger?.LogDebug("Relay bridge: channels closed");
         });
     }
 
-    private async Task PumpAsync(IChannel from, IChannel to, string direction)
+    private static async Task PumpAsync(IChannel from, IChannel to)
     {
         try
         {
@@ -114,14 +153,25 @@ public class RelayStopProtocol : ISessionProtocol<StopMessage, StopMessage>
                 IOResult result = await to.WriteAsync(data).ConfigureAwait(false);
                 if (result != IOResult.Ok)
                 {
-                    _logger?.LogDebug("Relay bridge {Direction}: WriteAsync returned {Result}, stopping pump", direction, result);
                     break;
                 }
             }
         }
-        catch (Exception ex)
+        catch
         {
-            _logger?.LogDebug(ex, "Relay bridge {Direction}: pump terminated with exception", direction);
+            // Channel closed — bridge terminates
+        }
+    }
+
+    private class BridgeState
+    {
+        public IChannel HopChannel { get; }
+        public IChannel? StopChannel { get; set; }
+        public TaskCompletionSource StopChannelReady { get; } = new();
+
+        public BridgeState(IChannel hopChannel)
+        {
+            HopChannel = hopChannel;
         }
     }
 }
