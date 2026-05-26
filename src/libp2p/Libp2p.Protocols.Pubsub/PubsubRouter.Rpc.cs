@@ -95,6 +95,25 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
                 continue;
             }
 
+            // IDONTWANT-first-publish: immediately notify mesh peers (v1.2+) that we already have this message,
+            // so they don't forward it back to us. This is done before validation per the spec for max effectiveness.
+            if (mesh.TryGetValue(message.Topic, out HashSet<PeerId>? idwPeers))
+            {
+                foreach (PeerId meshPeer in idwPeers)
+                {
+                    if (meshPeer == peerId) continue;
+                    if (peerState.TryGetValue(meshPeer, out PubsubPeer? ps) &&
+                        ps.Protocol >= PubsubPeer.PubsubProtocol.GossipsubV12)
+                    {
+                        ControlIDontWant idw = new();
+                        idw.MessageIDs.Add(ByteString.CopyFrom(messageId.Bytes));
+                        peerMessages.GetOrAdd(meshPeer, _ => new Rpc())
+                            .Ensure(r => r.Control.Idontwant)
+                            .Add(idw);
+                    }
+                }
+            }
+
             MessageValidity validity = VerifyMessage?.Invoke(message) ?? MessageValidity.Accepted;
 
             switch (validity)
@@ -141,6 +160,12 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
                 foreach (PeerId peer in topicPeers)
                 {
                     if (peer == author || peer == peerId)
+                    {
+                        continue;
+                    }
+
+                    // IDONTWANT: skip peers that have indicated they already have this message
+                    if (_dontWantMessages.Contains((peer, messageId)))
                     {
                         continue;
                     }
