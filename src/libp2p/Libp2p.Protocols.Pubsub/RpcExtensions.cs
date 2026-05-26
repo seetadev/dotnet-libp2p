@@ -77,6 +77,7 @@ internal static class RpcExtensions
             case Func<Rpc, RepeatedField<ControlGraft>> _:
             case Func<Rpc, RepeatedField<ControlIHave>> _:
             case Func<Rpc, RepeatedField<ControlIWant>> _:
+            case Func<Rpc, RepeatedField<ControlIDontWant>> _:
                 self.Control ??= new ControlMessage();
                 break;
             default:
