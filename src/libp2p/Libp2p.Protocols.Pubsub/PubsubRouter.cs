@@ -31,6 +31,7 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
     public const string GossipsubProtocolVersionV10 = "/meshsub/1.0.0";
     public const string GossipsubProtocolVersionV11 = "/meshsub/1.1.0";
     public const string GossipsubProtocolVersionV12 = "/meshsub/1.2.0";
+    public const string GossipsubProtocolVersionV13 = "/meshsub/1.3.0";
 
     class PubsubPeer
     {
@@ -43,6 +44,7 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
                 GossipsubProtocolVersionV10 => PubsubProtocol.GossipsubV10,
                 GossipsubProtocolVersionV11 => PubsubProtocol.GossipsubV11,
                 GossipsubProtocolVersionV12 => PubsubProtocol.GossipsubV12,
+                GossipsubProtocolVersionV13 => PubsubProtocol.GossipsubV13,
                 _ => PubsubProtocol.Floodsub,
             };
             TokenSource = new CancellationTokenSource();
@@ -58,7 +60,8 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
             GossipsubV10 = 2,
             GossipsubV11 = 4,
             GossipsubV12 = 8,
-            AnyGossipsub = GossipsubV10 | GossipsubV11 | GossipsubV12,
+            GossipsubV13 = 16,
+            AnyGossipsub = GossipsubV10 | GossipsubV11 | GossipsubV12 | GossipsubV13,
         }
 
         public void Send(Rpc rpc)
@@ -108,6 +111,10 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
 
         // Peer scoring (Gossipsub v1.1)
         public PeerScore Score { get; internal set; }
+
+        // Partial message support negotiation (Gossipsub v1.3)
+        public bool RequestsPartial { get; set; }
+        public bool SupportsSendingPartial { get; set; }
     }
 
     private static readonly CancellationToken Canceled;
@@ -130,6 +137,7 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
     private readonly TtlCache<MessageId, MessageWithId> _messageCache;
     private readonly TtlCache<MessageId, MessageWithId> _limboMessageCache;
     private readonly TtlCache<(PeerId, MessageId)> _dontWantMessages;
+    private bool _supportsV13 = true;
 
     private ILocalPeer? localPeer;
     private readonly ILogger? logger;
@@ -229,7 +237,11 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
             if (!peerState.ContainsKey(session.RemoteAddress.Get<P2P>().ToString()))
             {
                 string[]? protocols = _peerStore.GetPeerInfo(session.RemoteAddress.GetPeerId()!)?.SupportedProtocols ?? [];
-                if (protocols.Contains(GossipsubProtocolVersionV12))
+                if (protocols.Contains(GossipsubProtocolVersionV13))
+                {
+                    await session.DialAsync<GossipsubProtocolV13>(token);
+                }
+                else if (protocols.Contains(GossipsubProtocolVersionV12))
                 {
                     await session.DialAsync<GossipsubProtocolV12>(token);
                 }
