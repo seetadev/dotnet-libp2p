@@ -6,10 +6,13 @@ message Rpc {
   repeated SubOpts subscriptions = 1;
   repeated Message publish = 2;
   optional ControlMessage control = 3;
+  optional bytes partial = 4; // v1.3: serialized PartialMessagesExtension
 
   message SubOpts {
     optional bool subscribe = 1;
     optional string topicid = 2;
+    optional bool requestsPartial = 3; // v1.3: peer requests partial messages
+    optional bool supportsSendingPartial = 4; // v1.3: peer can send partial messages
   }
 }
 
@@ -28,6 +31,7 @@ message ControlMessage {
   repeated ControlGraft graft = 3; 
   repeated ControlPrune prune = 4;
   repeated ControlIDontWant idontwant = 5;
+  optional ControlExtensions extensions = 6; // v1.3: control message extensions
 }
 
 message ControlIHave {
@@ -53,7 +57,17 @@ message ControlIDontWant {
     repeated bytes messageIDs = 1;
 }
 
+// v1.3: Partial messages extension (extensible container for partial message data)
+message PartialMessagesExtension {
+  extensions 100 to 200;
+}
+
+// v1.3: Control message extensions for future protocol features
+message ControlExtensions {
+  extensions 100 to 200;
+}
+
 message PeerInfo {
 	optional bytes peerID = 1;
-	optional SignedPeerRecordEnvelope signedPeerRecord = 2;
+	optional bytes signedPeerRecord = 2; // SignedPeerRecordEnvelope
 }

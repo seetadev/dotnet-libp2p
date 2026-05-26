@@ -164,6 +164,17 @@ public partial class PubsubRouter : IRoutingStateContainer, IDisposable
             {
                 return;
             }
+
+            // Gossipsub v1.3: capture partial message negotiation flags
+            if (sub.HasRequestsPartial)
+            {
+                state.RequestsPartial = sub.RequestsPartial;
+            }
+            if (sub.HasSupportsSendingPartial)
+            {
+                state.SupportsSendingPartial = sub.SupportsSendingPartial;
+            }
+
             if (sub.Subscribe)
             {
                 if (state.IsGossipSub)

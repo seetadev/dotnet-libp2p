@@ -35,11 +35,11 @@ internal static class RpcExtensions
         return rpc;
     }
 
-    public static Rpc WithTopics(this Rpc rpc, IEnumerable<string> addTopics, IEnumerable<string> removeTopics)
+    public static Rpc WithTopics(this Rpc rpc, IEnumerable<string> addTopics, IEnumerable<string> removeTopics, bool requestsPartial = false, bool supportsSendingPartial = false)
     {
         IEnumerable<Rpc.Types.SubOpts> subsOpts =
-            addTopics.Select(a => new Rpc.Types.SubOpts { Subscribe = true, Topicid = a }).Concat(
-            removeTopics.Select(r => new Rpc.Types.SubOpts { Subscribe = false, Topicid = r })
+            addTopics.Select(a => new Rpc.Types.SubOpts { Subscribe = true, Topicid = a, RequestsPartial = requestsPartial, SupportsSendingPartial = supportsSendingPartial }).Concat(
+            removeTopics.Select(r => new Rpc.Types.SubOpts { Subscribe = false, Topicid = r, RequestsPartial = requestsPartial, SupportsSendingPartial = supportsSendingPartial })
             );
         rpc.Subscriptions.AddRange(subsOpts);
         return rpc;

@@ -49,7 +49,7 @@ public partial class PubsubRouter
             fanoutPeers.Clear();
         }
 
-        Rpc topicUpdate = new Rpc().WithTopics([topicId], []);
+        Rpc topicUpdate = new Rpc().WithTopics([topicId], [], requestsPartial: _supportsV13, supportsSendingPartial: _supportsV13);
         foreach (KeyValuePair<PeerId, PubsubPeer> peer in peerState)
         {
             peer.Value.Send(topicUpdate);

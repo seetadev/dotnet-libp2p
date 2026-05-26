@@ -24,36 +24,42 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
     static RpcReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "CglScGMucHJvdG8ilgEKA1JwYxIjCg1zdWJzY3JpcHRpb25zGAEgAygLMgwu",
+            "CglScGMucHJvdG8i4AEKA1JwYxIjCg1zdWJzY3JpcHRpb25zGAEgAygLMgwu",
             "UnBjLlN1Yk9wdHMSGQoHcHVibGlzaBgCIAMoCzIILk1lc3NhZ2USIAoHY29u",
-            "dHJvbBgDIAEoCzIPLkNvbnRyb2xNZXNzYWdlGi0KB1N1Yk9wdHMSEQoJc3Vi",
-            "c2NyaWJlGAEgASgIEg8KB3RvcGljaWQYAiABKAkiYwoHTWVzc2FnZRIMCgRm",
-            "cm9tGAEgASgMEgwKBGRhdGEYAiABKAwSDQoFc2Vxbm8YAyABKAwSDQoFdG9w",
-            "aWMYBCACKAkSEQoJc2lnbmF0dXJlGAUgASgMEgsKA2tleRgGIAEoDCKuAQoO",
-            "Q29udHJvbE1lc3NhZ2USHAoFaWhhdmUYASADKAsyDS5Db250cm9sSUhhdmUS",
-            "HAoFaXdhbnQYAiADKAsyDS5Db250cm9sSVdhbnQSHAoFZ3JhZnQYAyADKAsy",
-            "DS5Db250cm9sR3JhZnQSHAoFcHJ1bmUYBCADKAsyDS5Db250cm9sUHJ1bmUS",
-            "JAoJaWRvbnR3YW50GAUgAygLMhEuQ29udHJvbElEb250V2FudCIzCgxDb250",
-            "cm9sSUhhdmUSDwoHdG9waWNJRBgBIAEoCRISCgptZXNzYWdlSURzGAIgAygM",
-            "IiIKDENvbnRyb2xJV2FudBISCgptZXNzYWdlSURzGAEgAygMIh8KDENvbnRy",
-            "b2xHcmFmdBIPCgd0b3BpY0lEGAEgASgJIkoKDENvbnRyb2xQcnVuZRIPCgd0",
-            "b3BpY0lEGAEgASgJEhgKBXBlZXJzGAIgAygLMgkuUGVlckluZm8SDwoHYmFj",
-            "a29mZhgDIAEoBCI0CghQZWVySW5mbxIOCgZwZWVySUQYASABKAwSGAoQc2ln",
-            "bmVkUGVlclJlY29yZBgCIAEoDCImChBDb250cm9sSURvbnRXYW50EhIKCm1l",
-            "c3NhZ2VJRHMYASADKAxCKaoCJk5ldGhlcm1pbmQuTGlicDJwLlByb3RvY29s",
-            "cy5QdWJzdWIuRHRv"));
+            "dHJvbBgDIAEoCzIPLkNvbnRyb2xNZXNzYWdlEg8KB3BhcnRpYWwYBCABKAwa",
+            "ZgoHU3ViT3B0cxIRCglzdWJzY3JpYmUYASABKAgSDwoHdG9waWNpZBgCIAEo",
+            "CRIXCg9yZXF1ZXN0c1BhcnRpYWwYAyABKAgSHgoWc3VwcG9ydHNTZW5kaW5n",
+            "UGFydGlhbBgEIAEoCCJjCgdNZXNzYWdlEgwKBGZyb20YASABKAwSDAoEZGF0",
+            "YRgCIAEoDBINCgVzZXFubxgDIAEoDBINCgV0b3BpYxgEIAIoCRIRCglzaWdu",
+            "YXR1cmUYBSABKAwSCwoDa2V5GAYgASgMItYBCg5Db250cm9sTWVzc2FnZRIc",
+            "CgVpaGF2ZRgBIAMoCzINLkNvbnRyb2xJSGF2ZRIcCgVpd2FudBgCIAMoCzIN",
+            "LkNvbnRyb2xJV2FudBIcCgVncmFmdBgDIAMoCzINLkNvbnRyb2xHcmFmdBIc",
+            "CgVwcnVuZRgEIAMoCzINLkNvbnRyb2xQcnVuZRIkCglpZG9udHdhbnQYBSAD",
+            "KAsyES5Db250cm9sSURvbnRXYW50EiYKCmV4dGVuc2lvbnMYBiABKAsyEi5D",
+            "b250cm9sRXh0ZW5zaW9ucyIzCgxDb250cm9sSUhhdmUSDwoHdG9waWNJRBgB",
+            "IAEoCRISCgptZXNzYWdlSURzGAIgAygMIiIKDENvbnRyb2xJV2FudBISCgpt",
+            "ZXNzYWdlSURzGAEgAygMIh8KDENvbnRyb2xHcmFmdBIPCgd0b3BpY0lEGAEg",
+            "ASgJIkoKDENvbnRyb2xQcnVuZRIPCgd0b3BpY0lEGAEgASgJEhgKBXBlZXJz",
+            "GAIgAygLMgkuUGVlckluZm8SDwoHYmFja29mZhgDIAEoBCImChBDb250cm9s",
+            "SURvbnRXYW50EhIKCm1lc3NhZ2VJRHMYASADKAwiIQoYUGFydGlhbE1lc3Nh",
+            "Z2VzRXh0ZW5zaW9uKgUIZBDJASIaChFDb250cm9sRXh0ZW5zaW9ucyoFCGQQ",
+            "yQEiNAoIUGVlckluZm8SDgoGcGVlcklEGAEgASgMEhgKEHNpZ25lZFBlZXJS",
+            "ZWNvcmQYAiABKAxCKaoCJk5ldGhlcm1pbmQuTGlicDJwLlByb3RvY29scy5Q",
+            "dWJzdWIuRHRv"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc.Parser, new[]{ "Subscriptions", "Publish", "Control" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc.Types.SubOpts), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc.Types.SubOpts.Parser, new[]{ "Subscribe", "Topicid" }, null, null, null, null)}),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc.Parser, new[]{ "Subscriptions", "Publish", "Control", "Partial" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc.Types.SubOpts), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Rpc.Types.SubOpts.Parser, new[]{ "Subscribe", "Topicid", "RequestsPartial", "SupportsSendingPartial" }, null, null, null, null)}),
             new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Message), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.Message.Parser, new[]{ "From", "Data", "Seqno", "Topic", "Signature", "Key" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlMessage), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlMessage.Parser, new[]{ "Ihave", "Iwant", "Graft", "Prune", "Idontwant" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlMessage), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlMessage.Parser, new[]{ "Ihave", "Iwant", "Graft", "Prune", "Idontwant", "Extensions" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIHave), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIHave.Parser, new[]{ "TopicID", "MessageIDs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIWant), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIWant.Parser, new[]{ "MessageIDs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlGraft), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlGraft.Parser, new[]{ "TopicID" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlPrune), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlPrune.Parser, new[]{ "TopicID", "Peers", "Backoff" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.PeerInfo), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.PeerInfo.Parser, new[]{ "PeerID", "SignedPeerRecord" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIDontWant), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIDontWant.Parser, new[]{ "MessageIDs" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIDontWant), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlIDontWant.Parser, new[]{ "MessageIDs" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.PartialMessagesExtension), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.PartialMessagesExtension.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlExtensions), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlExtensions.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nethermind.Libp2p.Protocols.Pubsub.Dto.PeerInfo), global::Nethermind.Libp2p.Protocols.Pubsub.Dto.PeerInfo.Parser, new[]{ "PeerID", "SignedPeerRecord" }, null, null, null, null)
           }));
     }
     #endregion
@@ -98,6 +104,7 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       subscriptions_ = other.subscriptions_.Clone();
       publish_ = other.publish_.Clone();
       control_ = other.control_ != null ? other.control_.Clone() : null;
+      partial_ = other.partial_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -141,6 +148,35 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       }
     }
 
+    /// <summary>Field number for the "partial" field.</summary>
+    public const int PartialFieldNumber = 4;
+    private readonly static pb::ByteString PartialDefaultValue = pb::ByteString.Empty;
+
+    private pb::ByteString partial_;
+    /// <summary>
+    /// v1.3: serialized PartialMessagesExtension
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pb::ByteString Partial {
+      get { return partial_ ?? PartialDefaultValue; }
+      set {
+        partial_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "partial" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasPartial {
+      get { return partial_ != null; }
+    }
+    /// <summary>Clears the value of the "partial" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearPartial() {
+      partial_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -159,6 +195,7 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       if(!subscriptions_.Equals(other.subscriptions_)) return false;
       if(!publish_.Equals(other.publish_)) return false;
       if (!object.Equals(Control, other.Control)) return false;
+      if (Partial != other.Partial) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -169,6 +206,7 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       hash ^= subscriptions_.GetHashCode();
       hash ^= publish_.GetHashCode();
       if (control_ != null) hash ^= Control.GetHashCode();
+      if (HasPartial) hash ^= Partial.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -193,6 +231,10 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
         output.WriteRawTag(26);
         output.WriteMessage(Control);
       }
+      if (HasPartial) {
+        output.WriteRawTag(34);
+        output.WriteBytes(Partial);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -209,6 +251,10 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
         output.WriteRawTag(26);
         output.WriteMessage(Control);
       }
+      if (HasPartial) {
+        output.WriteRawTag(34);
+        output.WriteBytes(Partial);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -223,6 +269,9 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       size += publish_.CalculateSize(_repeated_publish_codec);
       if (control_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Control);
+      }
+      if (HasPartial) {
+        size += 1 + pb::CodedOutputStream.ComputeBytesSize(Partial);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -243,6 +292,9 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           Control = new global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlMessage();
         }
         Control.MergeFrom(other.Control);
+      }
+      if (other.HasPartial) {
+        Partial = other.Partial;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -278,6 +330,10 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
             input.ReadMessage(Control);
             break;
           }
+          case 34: {
+            Partial = input.ReadBytes();
+            break;
+          }
         }
       }
     #endif
@@ -310,6 +366,10 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
               Control = new global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlMessage();
             }
             input.ReadMessage(Control);
+            break;
+          }
+          case 34: {
+            Partial = input.ReadBytes();
             break;
           }
         }
@@ -361,6 +421,8 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           _hasBits0 = other._hasBits0;
           subscribe_ = other.subscribe_;
           topicid_ = other.topicid_;
+          requestsPartial_ = other.requestsPartial_;
+          supportsSendingPartial_ = other.supportsSendingPartial_;
           _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
         }
 
@@ -423,6 +485,66 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           topicid_ = null;
         }
 
+        /// <summary>Field number for the "requestsPartial" field.</summary>
+        public const int RequestsPartialFieldNumber = 3;
+        private readonly static bool RequestsPartialDefaultValue = false;
+
+        private bool requestsPartial_;
+        /// <summary>
+        /// v1.3: peer requests partial messages
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool RequestsPartial {
+          get { if ((_hasBits0 & 2) != 0) { return requestsPartial_; } else { return RequestsPartialDefaultValue; } }
+          set {
+            _hasBits0 |= 2;
+            requestsPartial_ = value;
+          }
+        }
+        /// <summary>Gets whether the "requestsPartial" field is set</summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool HasRequestsPartial {
+          get { return (_hasBits0 & 2) != 0; }
+        }
+        /// <summary>Clears the value of the "requestsPartial" field</summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void ClearRequestsPartial() {
+          _hasBits0 &= ~2;
+        }
+
+        /// <summary>Field number for the "supportsSendingPartial" field.</summary>
+        public const int SupportsSendingPartialFieldNumber = 4;
+        private readonly static bool SupportsSendingPartialDefaultValue = false;
+
+        private bool supportsSendingPartial_;
+        /// <summary>
+        /// v1.3: peer can send partial messages
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool SupportsSendingPartial {
+          get { if ((_hasBits0 & 4) != 0) { return supportsSendingPartial_; } else { return SupportsSendingPartialDefaultValue; } }
+          set {
+            _hasBits0 |= 4;
+            supportsSendingPartial_ = value;
+          }
+        }
+        /// <summary>Gets whether the "supportsSendingPartial" field is set</summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool HasSupportsSendingPartial {
+          get { return (_hasBits0 & 4) != 0; }
+        }
+        /// <summary>Clears the value of the "supportsSendingPartial" field</summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void ClearSupportsSendingPartial() {
+          _hasBits0 &= ~4;
+        }
+
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public override bool Equals(object other) {
@@ -440,6 +562,8 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           }
           if (Subscribe != other.Subscribe) return false;
           if (Topicid != other.Topicid) return false;
+          if (RequestsPartial != other.RequestsPartial) return false;
+          if (SupportsSendingPartial != other.SupportsSendingPartial) return false;
           return Equals(_unknownFields, other._unknownFields);
         }
 
@@ -449,6 +573,8 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           int hash = 1;
           if (HasSubscribe) hash ^= Subscribe.GetHashCode();
           if (HasTopicid) hash ^= Topicid.GetHashCode();
+          if (HasRequestsPartial) hash ^= RequestsPartial.GetHashCode();
+          if (HasSupportsSendingPartial) hash ^= SupportsSendingPartial.GetHashCode();
           if (_unknownFields != null) {
             hash ^= _unknownFields.GetHashCode();
           }
@@ -475,6 +601,14 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
             output.WriteRawTag(18);
             output.WriteString(Topicid);
           }
+          if (HasRequestsPartial) {
+            output.WriteRawTag(24);
+            output.WriteBool(RequestsPartial);
+          }
+          if (HasSupportsSendingPartial) {
+            output.WriteRawTag(32);
+            output.WriteBool(SupportsSendingPartial);
+          }
           if (_unknownFields != null) {
             _unknownFields.WriteTo(output);
           }
@@ -493,6 +627,14 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
             output.WriteRawTag(18);
             output.WriteString(Topicid);
           }
+          if (HasRequestsPartial) {
+            output.WriteRawTag(24);
+            output.WriteBool(RequestsPartial);
+          }
+          if (HasSupportsSendingPartial) {
+            output.WriteRawTag(32);
+            output.WriteBool(SupportsSendingPartial);
+          }
           if (_unknownFields != null) {
             _unknownFields.WriteTo(ref output);
           }
@@ -508,6 +650,12 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           }
           if (HasTopicid) {
             size += 1 + pb::CodedOutputStream.ComputeStringSize(Topicid);
+          }
+          if (HasRequestsPartial) {
+            size += 1 + 1;
+          }
+          if (HasSupportsSendingPartial) {
+            size += 1 + 1;
           }
           if (_unknownFields != null) {
             size += _unknownFields.CalculateSize();
@@ -526,6 +674,12 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           }
           if (other.HasTopicid) {
             Topicid = other.Topicid;
+          }
+          if (other.HasRequestsPartial) {
+            RequestsPartial = other.RequestsPartial;
+          }
+          if (other.HasSupportsSendingPartial) {
+            SupportsSendingPartial = other.SupportsSendingPartial;
           }
           _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
         }
@@ -554,6 +708,14 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
                 Topicid = input.ReadString();
                 break;
               }
+              case 24: {
+                RequestsPartial = input.ReadBool();
+                break;
+              }
+              case 32: {
+                SupportsSendingPartial = input.ReadBool();
+                break;
+              }
             }
           }
         #endif
@@ -579,6 +741,14 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
               }
               case 18: {
                 Topicid = input.ReadString();
+                break;
+              }
+              case 24: {
+                RequestsPartial = input.ReadBool();
+                break;
+              }
+              case 32: {
+                SupportsSendingPartial = input.ReadBool();
                 break;
               }
             }
@@ -1100,6 +1270,7 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       graft_ = other.graft_.Clone();
       prune_ = other.prune_.Clone();
       idontwant_ = other.idontwant_.Clone();
+      extensions_ = other.extensions_ != null ? other.extensions_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1164,6 +1335,21 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       get { return idontwant_; }
     }
 
+    /// <summary>Field number for the "extensions" field.</summary>
+    public const int ExtensionsFieldNumber = 6;
+    private global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlExtensions extensions_;
+    /// <summary>
+    /// v1.3: control message extensions
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlExtensions Extensions {
+      get { return extensions_; }
+      set {
+        extensions_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1184,6 +1370,7 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       if(!graft_.Equals(other.graft_)) return false;
       if(!prune_.Equals(other.prune_)) return false;
       if(!idontwant_.Equals(other.idontwant_)) return false;
+      if (!object.Equals(Extensions, other.Extensions)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1196,6 +1383,7 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       hash ^= graft_.GetHashCode();
       hash ^= prune_.GetHashCode();
       hash ^= idontwant_.GetHashCode();
+      if (extensions_ != null) hash ^= Extensions.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1219,6 +1407,10 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       graft_.WriteTo(output, _repeated_graft_codec);
       prune_.WriteTo(output, _repeated_prune_codec);
       idontwant_.WriteTo(output, _repeated_idontwant_codec);
+      if (extensions_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Extensions);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1234,6 +1426,10 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       graft_.WriteTo(ref output, _repeated_graft_codec);
       prune_.WriteTo(ref output, _repeated_prune_codec);
       idontwant_.WriteTo(ref output, _repeated_idontwant_codec);
+      if (extensions_ != null) {
+        output.WriteRawTag(50);
+        output.WriteMessage(Extensions);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1249,6 +1445,9 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       size += graft_.CalculateSize(_repeated_graft_codec);
       size += prune_.CalculateSize(_repeated_prune_codec);
       size += idontwant_.CalculateSize(_repeated_idontwant_codec);
+      if (extensions_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Extensions);
+      }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -1266,6 +1465,12 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
       graft_.Add(other.graft_);
       prune_.Add(other.prune_);
       idontwant_.Add(other.idontwant_);
+      if (other.extensions_ != null) {
+        if (extensions_ == null) {
+          Extensions = new global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlExtensions();
+        }
+        Extensions.MergeFrom(other.Extensions);
+      }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -1305,6 +1510,13 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
             idontwant_.AddEntriesFrom(input, _repeated_idontwant_codec);
             break;
           }
+          case 50: {
+            if (extensions_ == null) {
+              Extensions = new global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlExtensions();
+            }
+            input.ReadMessage(Extensions);
+            break;
+          }
         }
       }
     #endif
@@ -1342,6 +1554,13 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           }
           case 42: {
             idontwant_.AddEntriesFrom(ref input, _repeated_idontwant_codec);
+            break;
+          }
+          case 50: {
+            if (extensions_ == null) {
+              Extensions = new global::Nethermind.Libp2p.Protocols.Pubsub.Dto.ControlExtensions();
+            }
+            input.ReadMessage(Extensions);
             break;
           }
         }
@@ -2287,6 +2506,611 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class ControlIDontWant : pb::IMessage<ControlIDontWant>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<ControlIDontWant> _parser = new pb::MessageParser<ControlIDontWant>(() => new ControlIDontWant());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<ControlIDontWant> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Nethermind.Libp2p.Protocols.Pubsub.Dto.RpcReflection.Descriptor.MessageTypes[7]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ControlIDontWant() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ControlIDontWant(ControlIDontWant other) : this() {
+      messageIDs_ = other.messageIDs_.Clone();
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ControlIDontWant Clone() {
+      return new ControlIDontWant(this);
+    }
+
+    /// <summary>Field number for the "messageIDs" field.</summary>
+    public const int MessageIDsFieldNumber = 1;
+    private static readonly pb::FieldCodec<pb::ByteString> _repeated_messageIDs_codec
+        = pb::FieldCodec.ForBytes(10);
+    private readonly pbc::RepeatedField<pb::ByteString> messageIDs_ = new pbc::RepeatedField<pb::ByteString>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<pb::ByteString> MessageIDs {
+      get { return messageIDs_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ControlIDontWant);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ControlIDontWant other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if(!messageIDs_.Equals(other.messageIDs_)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      hash ^= messageIDs_.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      messageIDs_.WriteTo(output, _repeated_messageIDs_codec);
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      messageIDs_.WriteTo(ref output, _repeated_messageIDs_codec);
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      size += messageIDs_.CalculateSize(_repeated_messageIDs_codec);
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ControlIDontWant other) {
+      if (other == null) {
+        return;
+      }
+      messageIDs_.Add(other.messageIDs_);
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            messageIDs_.AddEntriesFrom(input, _repeated_messageIDs_codec);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            messageIDs_.AddEntriesFrom(ref input, _repeated_messageIDs_codec);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// v1.3: Partial messages extension (extensible container for partial message data)
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class PartialMessagesExtension : pb::IExtendableMessage<PartialMessagesExtension>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<PartialMessagesExtension> _parser = new pb::MessageParser<PartialMessagesExtension>(() => new PartialMessagesExtension());
+    private pb::UnknownFieldSet _unknownFields;
+    private pb::ExtensionSet<PartialMessagesExtension> _extensions;
+    private pb::ExtensionSet<PartialMessagesExtension> _Extensions { get { return _extensions; } }
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<PartialMessagesExtension> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Nethermind.Libp2p.Protocols.Pubsub.Dto.RpcReflection.Descriptor.MessageTypes[8]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public PartialMessagesExtension() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public PartialMessagesExtension(PartialMessagesExtension other) : this() {
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+      _extensions = pb::ExtensionSet.Clone(other._extensions);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public PartialMessagesExtension Clone() {
+      return new PartialMessagesExtension(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as PartialMessagesExtension);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(PartialMessagesExtension other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (!Equals(_extensions, other._extensions)) {
+        return false;
+      }
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (_extensions != null) {
+        hash ^= _extensions.GetHashCode();
+      }
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (_extensions != null) {
+        _extensions.WriteTo(output);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (_extensions != null) {
+        _extensions.WriteTo(ref output);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (_extensions != null) {
+        size += _extensions.CalculateSize();
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(PartialMessagesExtension other) {
+      if (other == null) {
+        return;
+      }
+      pb::ExtensionSet.MergeFrom(ref _extensions, other._extensions);
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            if (!pb::ExtensionSet.TryMergeFieldFrom(ref _extensions, input)) {
+              _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            }
+            break;
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            if (!pb::ExtensionSet.TryMergeFieldFrom(ref _extensions, ref input)) {
+              _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            }
+            break;
+        }
+      }
+    }
+    #endif
+
+    public TValue GetExtension<TValue>(pb::Extension<PartialMessagesExtension, TValue> extension) {
+      return pb::ExtensionSet.Get(ref _extensions, extension);
+    }
+    public pbc::RepeatedField<TValue> GetExtension<TValue>(pb::RepeatedExtension<PartialMessagesExtension, TValue> extension) {
+      return pb::ExtensionSet.Get(ref _extensions, extension);
+    }
+    public pbc::RepeatedField<TValue> GetOrInitializeExtension<TValue>(pb::RepeatedExtension<PartialMessagesExtension, TValue> extension) {
+      return pb::ExtensionSet.GetOrInitialize(ref _extensions, extension);
+    }
+    public void SetExtension<TValue>(pb::Extension<PartialMessagesExtension, TValue> extension, TValue value) {
+      pb::ExtensionSet.Set(ref _extensions, extension, value);
+    }
+    public bool HasExtension<TValue>(pb::Extension<PartialMessagesExtension, TValue> extension) {
+      return pb::ExtensionSet.Has(ref _extensions, extension);
+    }
+    public void ClearExtension<TValue>(pb::Extension<PartialMessagesExtension, TValue> extension) {
+      pb::ExtensionSet.Clear(ref _extensions, extension);
+    }
+    public void ClearExtension<TValue>(pb::RepeatedExtension<PartialMessagesExtension, TValue> extension) {
+      pb::ExtensionSet.Clear(ref _extensions, extension);
+    }
+
+  }
+
+  /// <summary>
+  /// v1.3: Control message extensions for future protocol features
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class ControlExtensions : pb::IExtendableMessage<ControlExtensions>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<ControlExtensions> _parser = new pb::MessageParser<ControlExtensions>(() => new ControlExtensions());
+    private pb::UnknownFieldSet _unknownFields;
+    private pb::ExtensionSet<ControlExtensions> _extensions;
+    private pb::ExtensionSet<ControlExtensions> _Extensions { get { return _extensions; } }
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<ControlExtensions> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Nethermind.Libp2p.Protocols.Pubsub.Dto.RpcReflection.Descriptor.MessageTypes[9]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ControlExtensions() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ControlExtensions(ControlExtensions other) : this() {
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+      _extensions = pb::ExtensionSet.Clone(other._extensions);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ControlExtensions Clone() {
+      return new ControlExtensions(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ControlExtensions);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ControlExtensions other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (!Equals(_extensions, other._extensions)) {
+        return false;
+      }
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (_extensions != null) {
+        hash ^= _extensions.GetHashCode();
+      }
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (_extensions != null) {
+        _extensions.WriteTo(output);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (_extensions != null) {
+        _extensions.WriteTo(ref output);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (_extensions != null) {
+        size += _extensions.CalculateSize();
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ControlExtensions other) {
+      if (other == null) {
+        return;
+      }
+      pb::ExtensionSet.MergeFrom(ref _extensions, other._extensions);
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            if (!pb::ExtensionSet.TryMergeFieldFrom(ref _extensions, input)) {
+              _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            }
+            break;
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            if (!pb::ExtensionSet.TryMergeFieldFrom(ref _extensions, ref input)) {
+              _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            }
+            break;
+        }
+      }
+    }
+    #endif
+
+    public TValue GetExtension<TValue>(pb::Extension<ControlExtensions, TValue> extension) {
+      return pb::ExtensionSet.Get(ref _extensions, extension);
+    }
+    public pbc::RepeatedField<TValue> GetExtension<TValue>(pb::RepeatedExtension<ControlExtensions, TValue> extension) {
+      return pb::ExtensionSet.Get(ref _extensions, extension);
+    }
+    public pbc::RepeatedField<TValue> GetOrInitializeExtension<TValue>(pb::RepeatedExtension<ControlExtensions, TValue> extension) {
+      return pb::ExtensionSet.GetOrInitialize(ref _extensions, extension);
+    }
+    public void SetExtension<TValue>(pb::Extension<ControlExtensions, TValue> extension, TValue value) {
+      pb::ExtensionSet.Set(ref _extensions, extension, value);
+    }
+    public bool HasExtension<TValue>(pb::Extension<ControlExtensions, TValue> extension) {
+      return pb::ExtensionSet.Has(ref _extensions, extension);
+    }
+    public void ClearExtension<TValue>(pb::Extension<ControlExtensions, TValue> extension) {
+      pb::ExtensionSet.Clear(ref _extensions, extension);
+    }
+    public void ClearExtension<TValue>(pb::RepeatedExtension<ControlExtensions, TValue> extension) {
+      pb::ExtensionSet.Clear(ref _extensions, extension);
+    }
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PeerInfo : pb::IMessage<PeerInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2301,7 +3125,7 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Nethermind.Libp2p.Protocols.Pubsub.Dto.RpcReflection.Descriptor.MessageTypes[7]; }
+      get { return global::Nethermind.Libp2p.Protocols.Pubsub.Dto.RpcReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2363,6 +3187,9 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
     private readonly static pb::ByteString SignedPeerRecordDefaultValue = pb::ByteString.Empty;
 
     private pb::ByteString signedPeerRecord_;
+    /// <summary>
+    /// SignedPeerRecordEnvelope
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString SignedPeerRecord {
@@ -2540,193 +3367,6 @@ namespace Nethermind.Libp2p.Protocols.Pubsub.Dto {
           }
           case 18: {
             SignedPeerRecord = input.ReadBytes();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class ControlIDontWant : pb::IMessage<ControlIDontWant>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<ControlIDontWant> _parser = new pb::MessageParser<ControlIDontWant>(() => new ControlIDontWant());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<ControlIDontWant> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::Nethermind.Libp2p.Protocols.Pubsub.Dto.RpcReflection.Descriptor.MessageTypes[8]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ControlIDontWant() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ControlIDontWant(ControlIDontWant other) : this() {
-      messageIDs_ = other.messageIDs_.Clone();
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ControlIDontWant Clone() {
-      return new ControlIDontWant(this);
-    }
-
-    /// <summary>Field number for the "messageIDs" field.</summary>
-    public const int MessageIDsFieldNumber = 1;
-    private static readonly pb::FieldCodec<pb::ByteString> _repeated_messageIDs_codec
-        = pb::FieldCodec.ForBytes(10);
-    private readonly pbc::RepeatedField<pb::ByteString> messageIDs_ = new pbc::RepeatedField<pb::ByteString>();
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<pb::ByteString> MessageIDs {
-      get { return messageIDs_; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as ControlIDontWant);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(ControlIDontWant other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if(!messageIDs_.Equals(other.messageIDs_)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      hash ^= messageIDs_.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      messageIDs_.WriteTo(output, _repeated_messageIDs_codec);
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      messageIDs_.WriteTo(ref output, _repeated_messageIDs_codec);
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      size += messageIDs_.CalculateSize(_repeated_messageIDs_codec);
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(ControlIDontWant other) {
-      if (other == null) {
-        return;
-      }
-      messageIDs_.Add(other.messageIDs_);
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 10: {
-            messageIDs_.AddEntriesFrom(input, _repeated_messageIDs_codec);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 10: {
-            messageIDs_.AddEntriesFrom(ref input, _repeated_messageIDs_codec);
             break;
           }
         }
